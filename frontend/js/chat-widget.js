@@ -117,9 +117,20 @@ class SkillSprintChatWidget {
     const text = this.input.value.trim();
     if (!text || this.isLoading) return;
 
-    // Re-check API base
-    if (window.API_BASE_URL && !this.apiBase.includes("onrender.com") && !this.apiBase.includes("localhost")) {
-       this.apiBase = `${window.API_BASE_URL}/chatbot`;
+    // Re-check API base using parsed hostname validation
+    if (window.API_BASE_URL) {
+      let isAllowedHost = false;
+      try {
+        const parsedApiBase = new URL(this.apiBase, window.location.origin);
+        const host = parsedApiBase.hostname.toLowerCase();
+        isAllowedHost = host === "localhost" || host === "onrender.com" || host.endsWith(".onrender.com");
+      } catch (e) {
+        isAllowedHost = false;
+      }
+
+      if (!isAllowedHost) {
+        this.apiBase = `${window.API_BASE_URL}/chatbot`;
+      }
     }
 
     // Add user message
