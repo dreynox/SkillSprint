@@ -206,7 +206,13 @@ async def upload_and_send_media(
 @router.get("/file/{filename}")
 async def get_file(filename: str):
     """Serve uploaded file"""
-    file_path = os.path.join(UPLOAD_DIR, filename)
+    base_dir = os.path.realpath(UPLOAD_DIR)
+    file_path = os.path.realpath(os.path.join(base_dir, filename))
+
+    # Prevent path traversal: requested file must stay within UPLOAD_DIR
+    if os.path.commonpath([base_dir, file_path]) != base_dir:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="File not found")
 
