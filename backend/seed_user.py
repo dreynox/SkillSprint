@@ -154,7 +154,7 @@ try:
     print("\n✅ Database seeding completed!")
     print(f"\nTest credentials:")
     print(f"  Email: {test_users[0]['email']}")
-    print(f"  Password: {test_users[0]['password']}")
+    print("  Password: [REDACTED - see seed configuration]")
     print(f"\nSample quizzes created:")
     for quiz_data in sample_quizzes:
         print(f"  - {quiz_data['title']} ({len(quiz_data.get('questions', []))} questions)")
