@@ -11,7 +11,7 @@ if not api_key:
 
 genAI.configure(api_key=api_key)
 
-print(f"Using API Key: {api_key[:5]}...{api_key[-5:]}")
+print("Using API key from environment.")
 
 try:
     print("\n--- Available Models ---")
