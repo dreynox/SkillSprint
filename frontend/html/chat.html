@@ -383,9 +383,9 @@
     document.getElementById("save-api-key").addEventListener("click", () => {
       const key = document.getElementById("api-key-input").value.trim();
       if (key) {
-        localStorage.setItem("skillsprint_gemini_key", key);
+        sessionStorage.setItem("skillsprint_gemini_key", key);
         document.getElementById("api-prompt").style.display = "none";
-        alert("API Key saved! Sending your message directly now...");
+        alert("API Key saved for this session only. Sending your message directly now...");
         window.chatWidget.sendMessage();
       }
     });
